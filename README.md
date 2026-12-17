@@ -67,6 +67,23 @@ Both methods add to the same ignore list. Replace these placeholders with the `a
 
 Ignoring an advisory only excludes it from this health check; it does not fix the vulnerability. Prefer upgrading to a patched version when one is available.
 
+### Adding advisory fields to the result meta
+
+To keep stored results small, only these fields of each advisory are added to the result meta: `title`, `link`, `cve`, `severity`, `affectedVersions` and `reportedAt`.
+
+You can include more fields with `additionalAdvisoryFieldInMeta()` or `additionalAdvisoryFieldsInMeta()`:
+
+```php
+SecurityAdvisoriesCheck::new()
+    ->additionalAdvisoryFieldInMeta('advisoryId')   // Include a single field
+    ->additionalAdvisoryFieldsInMeta([              // Include multiple fields
+        'remoteId',
+        'sources',
+    ]);
+```
+
+Packagist also provides `advisoryId`, `packageName`, `remoteId`, `source`, `sources` and `composerRepository`.
+
 ## Documentation
 
 The documentation of this package is available [inside the docs of Laravel Health](https://spatie.be/docs/laravel-health/v1/available-checks/security-advisories).

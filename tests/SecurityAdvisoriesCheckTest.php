@@ -456,3 +456,73 @@ it('respects the advisory fields selected by a subclass', function () {
         ]],
     ]);
 });
+
+it('adds additional advisory fields to the default fields in the meta', function () {
+    $mockData = json_encode(['advisories' => [
+        'guzzlehttp/guzzle' => [[
+            'advisoryId' => 'PKSA-yfw5-9gnj-n2c7',
+            'remoteId' => 'GHSA-w248-ffj2-4v5q',
+            'title' => 'Cross-domain cookie leakage',
+            'affectedVersions' => '<99.0.0',
+            'source' => 'GitHub',
+            'composerRepository' => 'https://packagist.org',
+            'severity' => 'high',
+        ]],
+    ]]);
+
+    $client = new Client(['handler' => HandlerStack::create(new MockHandler([new Response(200, [], $mockData)]))]);
+    $check = new class (new PackagistClient($client, new PackagistUrlGenerator())) extends SecurityAdvisoriesCheck {
+        protected function getInstalledPackages(): \Illuminate\Support\Collection
+        {
+            return collect(['guzzlehttp/guzzle' => '7.4.0.0']);
+        }
+    };
+
+    $result = $check
+        ->additionalAdvisoryFieldInMeta('advisoryId')
+        ->additionalAdvisoryFieldsInMeta(['source', 'composerRepository'])
+        ->run();
+
+    expect($result->status)->toBe(Status::failed());
+    expect($result->meta)->toBe([
+        'guzzlehttp/guzzle' => [[
+            'advisoryId' => 'PKSA-yfw5-9gnj-n2c7',
+            'title' => 'Cross-domain cookie leakage',
+            'affectedVersions' => '<99.0.0',
+            'source' => 'GitHub',
+            'composerRepository' => 'https://packagist.org',
+            'severity' => 'high',
+        ]],
+    ]);
+});
+
+it('adds additional advisory fields to the fields selected by a subclass', function () {
+    $mockData = json_encode(['advisories' => [
+        'guzzlehttp/guzzle' => [[
+            'advisoryId' => 'PKSA-yfw5-9gnj-n2c7',
+            'title' => 'Cross-domain cookie leakage',
+            'affectedVersions' => '<99.0.0',
+            'severity' => 'high',
+        ]],
+    ]]);
+
+    $client = new Client(['handler' => HandlerStack::create(new MockHandler([new Response(200, [], $mockData)]))]);
+    $check = new class (new PackagistClient($client, new PackagistUrlGenerator())) extends SecurityAdvisoriesCheck {
+        protected array $advisoryFieldsInMeta = ['title'];
+
+        protected function getInstalledPackages(): \Illuminate\Support\Collection
+        {
+            return collect(['guzzlehttp/guzzle' => '7.4.0.0']);
+        }
+    };
+
+    $result = $check->additionalAdvisoryFieldsInMeta(['advisoryId'])->run();
+
+    expect($result->status)->toBe(Status::failed());
+    expect($result->meta)->toBe([
+        'guzzlehttp/guzzle' => [[
+            'advisoryId' => 'PKSA-yfw5-9gnj-n2c7',
+            'title' => 'Cross-domain cookie leakage',
+        ]],
+    ]);
+});

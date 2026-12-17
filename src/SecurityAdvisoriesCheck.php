@@ -180,6 +180,22 @@ class SecurityAdvisoriesCheck extends Check
         return $this;
     }
 
+    public function additionalAdvisoryFieldInMeta(string $field): self
+    {
+        $this->advisoryFieldsInMeta[] = $field;
+
+        return $this;
+    }
+
+    public function additionalAdvisoryFieldsInMeta(array $fields): self
+    {
+        foreach ($fields as $field) {
+            $this->additionalAdvisoryFieldInMeta($field);
+        }
+
+        return $this;
+    }
+
     /**
      * @return Collection<string, string>
      */
