@@ -2,6 +2,17 @@
 
 All notable changes to `security-advisories-health-check` will be documented in this file.
 
+## 1.5.0 - 2026-12-17
+
+### Added
+
+- Include extra advisory fields in result metadata with `additionalAdvisoryFieldInMeta()` and `additionalAdvisoryFieldsInMeta()`. Both methods append to the default or subclass-selected fields. Thanks to @yoeriboven in https://github.com/spatie/security-advisories-health-check/pull/43.
+- Document both methods and available advisory fields in the README.
+
+This feature is opt-in. Default result metadata is unchanged.
+
+**Full Changelog**: https://github.com/spatie/security-advisories-health-check/compare/1.4.0...1.5.0
+
 ## 1.4.0 - 2026-10-26
 
 ### Added
@@ -32,12 +43,12 @@ Compatibility note: result metadata no longer contains the full Packagist adviso
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/34
-* Bump actions/checkout from 2 to 6 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/33
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/32
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/35
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/36
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/37
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/34
+* Bump actions/checkout from 2 to 6 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/33
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/32
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/35
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/36
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/37
 * Cache advisories as a plain array to support serializable_classes=false by @arnevanhoorn in https://github.com/spatie/security-advisories-health-check/pull/38
 
 ### New Contributors
@@ -58,14 +69,14 @@ Compatibility note: result metadata no longer contains the full Packagist adviso
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 1.6.0 to 2.1.0 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/20
-* Bump dependabot/fetch-metadata from 2.1.0 to 2.2.0 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/22
-* Bump dependabot/fetch-metadata from 2.2.0 to 2.3.0 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/23
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/24
+* Bump dependabot/fetch-metadata from 1.6.0 to 2.1.0 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/20
+* Bump dependabot/fetch-metadata from 2.1.0 to 2.2.0 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/22
+* Bump dependabot/fetch-metadata from 2.2.0 to 2.3.0 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/23
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/24
 * Update issue template by @AlexVanderbist in https://github.com/spatie/security-advisories-health-check/pull/27
 * Allow opt-in caching of the security check by @mattiasgeniar in https://github.com/spatie/security-advisories-health-check/pull/28
 * Add caching by @freekmurze in https://github.com/spatie/security-advisories-health-check/pull/29
-* Bump stefanzweifel/git-auto-commit-action from 4 to 6 by @dependabot[bot] in https://github.com/spatie/security-advisories-health-check/pull/25
+* Bump stefanzweifel/git-auto-commit-action from 4 to 6 by @dependabot\[bot\] in https://github.com/spatie/security-advisories-health-check/pull/25
 
 ### New Contributors
 
